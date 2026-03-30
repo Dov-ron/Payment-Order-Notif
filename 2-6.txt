@@ -1,0 +1,16 @@
+2. a. ketika action yang dilakukan menghasilkan data yang tidak ter-revert.
+ b. retry, service akan terus mencoba mengakses walaupun gagal. circuit breaker, setelah beberapa kali gagal maka service akan berhenti mencoba untuk mengakses.
+ c. service lama kelamaan akan mengalami failure and menjadi tidak tersedia (down).
+3. a. informasi log harus memuat timestamp, ip device, tracker id, request/response.
+ b. untuk menelusuri request dari awal sampai akhir kita bisa "mock" data user tersebut utk mengulangi request yang ia lakukan sambil kita monitor server, log dan code.
+ c. jika traceid tidak konsisten antar service itu akan merepotkan disaat maintenance atau proses archiving log.
+4. a. kita dapat melakukan stress test terlebih dahulu untuk memastikan logic dan method terkait sudah tepat atau belum dan juga memastikan sistem queue sudah benar sehingga konsisten dengan hasil yg diharapkan tanpa efek samping yang tidak perlu.
+ b. ordering dapat dijamin oleh broker bila dilakukan konfigurasi yang benar pada sistem kafka.
+ c. jika ordering tidak terjamin maka dapat menciptakan anomali dan bug yang sulit ditrace.
+5. a. tergantung dari seberapa harus user melihat data terbaru.
+ b. tidak, dikarenakan data yang berada di cache dapat hilang/tidak terbaru.
+ c. dapat dilakukan locking, sehingga database memperoses redis satu demi satu.
+6.  a. belum cukup karenakan faktor keamanan.
+ b. dibutuhkannya penggunakan JWT (Json Web Token).
+ c. resiko keamanan ketika token tercuri.
+ 
